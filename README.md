@@ -120,3 +120,13 @@ PS C:\WINDOWS\system32> Start-ScheduledTask -TaskName "Watchdog Cumulus Monitor"
 2026-03-17 06:59:01  OK: Monitor log is 0.2 minutes old. Monitor is healthy.
 PS C:\WINDOWS\system32>
 ```
+## What is supposed to happen
+If Cumulus gets stuck, the script will remove the Cumulus task, wait a little, then recreate it. This should not happen that often.
+
+The VM that runs Cumulus is scheduled to reboot at 6am and 6pm everyday. This is by design to clear some unknown memory leak that freezed the program.  
+
+The Watch Dog script is to verify the monitor script.  Again, this should not run very often
+
+And finally, there are a couple of Zabbix items/riggers monitoring all of this.
+
+Reminder of key objective:  key the weather data fresh.  The website has proven to be very robust; the weak point is the data source.  These scripts address data source freezes. 
