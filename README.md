@@ -120,6 +120,53 @@ PS C:\WINDOWS\system32> Start-ScheduledTask -TaskName "Watchdog Cumulus Monitor"
 2026-03-17 06:59:01  OK: Monitor log is 0.2 minutes old. Monitor is healthy.
 PS C:\WINDOWS\system32>
 ```
+
+## Ongoing verification
+Just to make sure everything is running ok.
+```powershell
+Get-ScheduledTask | Where-Object { $_.TaskName -like "*Cumulus*" } | Get-ScheduledTaskInfo | Select-Object TaskName, LastRunTime, LastTaskResult
+Get-Process -Name "powershell" | Select-Object Id, StartTime, CPU
+Get-Content C:\Logs\CumulusMonitor.log -Tail 5
+Get-Content C:\Logs\CumulusWatchdog.log -Tail 5
+```
+
+Here's an example of how it returns:
+```
+PS C:\> Get-ScheduledTask | Where-Object { $_.TaskName -like "*Cumulus*" } | Get-ScheduledTaskInfo | Select-Object TaskName, LastRunTime, LastTaskResult
+
+TaskName                                                  LastRunTime            LastTaskResult
+--------                                                  -----------            --------------
+Cumulus                                                   3/17/2026 6:05:05 AM           267009
+Monitor Cumulus Data Freshness                            11/30/1999 12:00:00 AM         267011
+Watchdog Cumulus Monitor                                  3/17/2026 8:52:52 AM                0
+SyncBackPro Dad Weather Cumulus Folder to Synology to zip 3/17/2026 4:00:00 AM                0
+
+
+PS C:\>
+PS C:\> Get-Process -Name "powershell" | Select-Object Id, StartTime, CPU
+
+  Id StartTime                 CPU
+  -- ---------                 ---
+3864 3/17/2026 6:37:43 AM  4.03125
+7400 3/17/2026 6:38:33 AM 7.546875
+
+
+PS C:\> Get-Content C:\Logs\CumulusMonitor.log -Tail 5
+>> Get-Content C:\Logs\CumulusWatchdog.log -Tail 5
+2026-03-17 08:50:02  Cumulus runtime: 164.7 min | realtime.txt age: 0.3 min
+2026-03-17 08:51:02  Cumulus runtime: 165.7 min | realtime.txt age: 0.3 min
+2026-03-17 08:52:02  Cumulus runtime: 166.7 min | realtime.txt age: 0.3 min
+2026-03-17 08:53:02  Cumulus runtime: 167.7 min | realtime.txt age: 0.3 min
+2026-03-17 08:54:02  Cumulus runtime: 168.7 min | realtime.txt age: 0.3 min
+2026-03-17 08:32:46  OK: Monitor log is 0.8 minutes old. Monitor is healthy.
+2026-03-17 08:37:46  OK: Monitor log is 0.8 minutes old. Monitor is healthy.
+2026-03-17 08:42:48  OK: Monitor log is 0.8 minutes old. Monitor is healthy.
+2026-03-17 08:47:45  OK: Monitor log is 0.7 minutes old. Monitor is healthy.
+2026-03-17 08:52:47  OK: Monitor log is 0.7 minutes old. Monitor is healthy.
+PS C:\>
+```
+
+
 ## What is supposed to happen
 If Cumulus gets stuck, the script will remove the Cumulus task, wait a little, then recreate it. This should not happen that often.
 
