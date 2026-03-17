@@ -166,6 +166,12 @@ PS C:\> Get-Content C:\Logs\CumulusMonitor.log -Tail 5
 PS C:\>
 ```
 
+## Troubleshooting Codes
+- 267009 — task stopped/killed externally
+- 267011 — task failed to start (wrong path, permissions)
+- 267014 — execution time limit exceeded
+- 2147946720 — task already running (hung process blocking new instance)
+- 4294967295 — still running / unknown state (often means session problem)
 
 ## What is supposed to happen
 If Cumulus gets stuck, the script will remove the Cumulus task, wait a little, then recreate it. This should not happen that often.
